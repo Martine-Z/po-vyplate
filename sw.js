@@ -1,5 +1,5 @@
 // Drží v telefóne kópiu programu, aby sa otvoril aj bez internetu. K údajom nemá prístup nikto iný.
-const V = 'po-vyplate-1f5335439fe7', S = ['./', 'manifest.webmanifest', 'ikona-180.png', 'ikona-512.png']
+const V = 'po-vyplate-b1cc0d47b5e5', S = ['./', 'manifest.webmanifest', 'ikona-180.png', 'ikona-512.png']
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(S.map(u => new Request(u, { cache: 'reload' })))).then(() => skipWaiting())))
 addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('po-vyplate-') && k !== V).map(k => caches.delete(k)))).then(() => clients.claim())))
 addEventListener('fetch', e => {
